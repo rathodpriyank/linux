@@ -485,6 +485,9 @@ struct pci_dev {
 	unsigned int	ptm_enabled:1;
 	u8		ptm_granularity;
 #endif
+#ifdef CONFIG_PCIE_LMR
+	void		*lmr;		/* Lane Margining state (struct pci_margin_dev) */
+#endif
 #ifdef CONFIG_PCI_MSI
 	void __iomem	*msix_base;
 	raw_spinlock_t	msi_lock;
